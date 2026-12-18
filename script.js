@@ -121,7 +121,7 @@ loginForm.addEventListener("submit", async (e) => {
     loginForm.reset();
     showMessage("loginMsg", "", "");
   } catch (err) {
-    showMessage("loginMsg", "Invalid login details or password.", "error");
+    showMessage("loginMsg", "Invalid login details or password Please .Register an account first or retry entering the login details correctly .", "error");
   }
 });
 
