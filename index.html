@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Chris and Squad Data Collection Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <h1> Chris and Squad Data Collection Portal</h1>
+    <button id="logoutBtn" class="btn secondary hidden" type="button">Logout</button>
+  </header>
+
+  <main class="container">
+    
+    <section id="authSection" class="card">
+      <div class="tabs">
+        <button id="loginTab" class="tab active" type="button">Login</button>
+        <button id="registerTab" class="tab" type="button">Register</button>
+      </div>
+
+      
+      <form id="loginForm" class="form">
+        <h2>Login</h2>
+
+        <label for="loginIdentifier">Email Address or Phone Number</label>
+        <div class="input-with-toggle">
+          <input
+            type="text"
+            id="loginIdentifier"
+            placeholder="e.g. skyliner@gmail.com or 0712345678"
+            required
+          />
+          <button
+            type="button"
+            class="toggle-visibility-btn"
+            data-target="loginIdentifier"
+            aria-label="Show or hide email or phone number"
+          >
+            Show
+          </button>
+        </div>
+
+        <label for="loginPassword">Password</label>
+        <div class="input-with-toggle">
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Enter your password"
+            required
+          />
+          <button
+            type="button"
+            class="toggle-visibility-btn"
+            data-target="loginPassword"
+            aria-label="Show or hide password"
+          >
+            Show
+          </button>
+        </div>
+
+        <button type="submit" class="btn primary">Login</button>
+        <p id="loginMsg" class="message"></p>
+      </form>
+
+      
+      <form id="registerForm" class="form hidden">
+        <h2>Create Account</h2>
+
+        <label for="regIdentifier">Email Address or Phone Number</label>
+        <div class="input-with-toggle">
+          <input
+            type="text"
+            id="regIdentifier"
+            placeholder="e.g.skyliner@gmail.com or 0712345678"
+            required
+          />
+          <button
+            type="button"
+            class="toggle-visibility-btn"
+            data-target="regIdentifier"
+            aria-label="Show or hide email or phone number"
+          >
+            Show
+          </button>
+        </div>
+
+        <label for="regPassword">Create Password</label>
+        <div class="input-with-toggle">
+          <input
+            type="password"
+            id="regPassword"
+            placeholder="At least 6 characters"
+            minlength="6"
+            required
+          />
+          <button
+            type="button"
+            class="toggle-visibility-btn"
+            data-target="regPassword"
+            aria-label="Show or hide password"
+          >
+            Show
+          </button>
+        </div>
+
+        <label for="regConfirmPassword">Confirm Password</label>
+        <div class="input-with-toggle">
+          <input
+            type="password"
+            id="regConfirmPassword"
+            placeholder="Re-enter password"
+            minlength="6"
+            required
+          />
+          <button
+            type="button"
+            class="toggle-visibility-btn"
+            data-target="regConfirmPassword"
+            aria-label="Show or hide confirm password"
+          >
+            Show
+          </button>
+        </div>
+
+        <button type="submit" class="btn primary">Register</button>
+        <p id="regMsg" class="message"></p>
+      </form>
+    </section>
+
+    
+    <section id="userDashboard" class="card hidden">
+      <div class="dashboard-header">
+        <div>
+          <h2>My information</h2>
+          <p class="muted">Logged in as: <strong id="currentUserDisplay"></strong></p>
+        </div>
+      </div>
+
+      <form id="dataForm" class="form">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" placeholder="Enter full name" required />
+
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" required />
+
+        <label for="course">Course / Program</label>
+        <input type="text" id="course" placeholder="Enter course or program" required />
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="Enter phone number" required />
+
+        <label for="additionalInfo">Additional Notes</label>
+        <textarea id="additionalInfo" rows="3" placeholder="Any extra information..."></textarea>
+
+        <button type="submit" class="btn primary">Save My Data</button>
+        <p id="dataMsg" class="message"></p>
+      </form>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="adminDashboard" class="card hidden">
+      <div class="dashboard-header admin-header">
+        <div>
+          <h2>Administrator Dashboard</h2>
+          <p class="muted">Total Submissions: <strong id="totalCount">0</strong></p>
+        </div>
+        <div class="admin-actions">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search by name, course, phone, or account..."
+          />
+          <button id="exportCsvBtn" class="btn primary" type="button">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Account</th>
+              <th>Full Name</th>
+              <th>Date of Birth</th>
+              <th>Course</th>
+              <th>Phone</th>
+              <th>Notes</th>
+              <th>Last Updated</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
